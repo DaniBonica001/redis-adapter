@@ -1,0 +1,65 @@
+buildscript {
+	ext {
+		springBootVersion = '3.5.5'
+		objectMapperVersion = '0.1.0'
+		mapstructVersion = '1.5.5.Final'
+		logbackVersion = '1.5.16'
+		logstashLogbackVersion = '8.0'
+	}
+}
+
+
+plugins {
+	id 'java'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.pragma'
+version = '0.0.1-SNAPSHOT'
+description = 'Redis Adapter'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+	}
+}
+
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis-reactive'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	implementation "ch.qos.logback:logback-classic:${logbackVersion}"
+	implementation "net.logstash.logback:logstash-logback-encoder:${logstashLogbackVersion}"
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'io.projectreactor:reactor-test'
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	implementation 'com.fasterxml.jackson.core:jackson-databind'
+	implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+	annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+	implementation "org.reactivecommons.utils:object-mapper-api:${objectMapperVersion}"
+	testImplementation "org.reactivecommons.utils:object-mapper:${objectMapperVersion}"
+}
+
+tasks.named('test', Test) {
+	useJUnitPlatform()
+}
