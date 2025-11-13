@@ -16,7 +16,7 @@ public class CacheAside {
     private final CacheGateway cacheGateway;
     private final DatabasePort databasePort;
 
-    private Mono<DomainObject> getCachedInfo(String key){
+    public Mono<DomainObject> getCachedInfo(String key){
         return cacheGateway.getCacheAside(key)
                 .flatMap(cachedInfo -> shouldRefreshToken(cachedInfo)?
                         databasePort.get(key) :
@@ -29,7 +29,7 @@ public class CacheAside {
                 );
     }
 
-    public boolean shouldRefreshToken(DomainObject domainObject) {
+    private boolean shouldRefreshToken(DomainObject domainObject) {
         return Instant.now().isAfter(domainObject.expirationTime().minus(Duration.ofMinutes(5)));
     }
 

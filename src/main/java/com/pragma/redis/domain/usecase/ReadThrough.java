@@ -9,7 +9,7 @@ import reactor.core.publisher.Mono;
 public class ReadThrough {
     private final CacheGateway cacheGateway;
 
-    private Mono<DomainObject> getCachedInfo(String key){
+    public Mono<DomainObject> getCachedInfo(String key){
         return cacheGateway.getReadThrough(key);
     }
 }
